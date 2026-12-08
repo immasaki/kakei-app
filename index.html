@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家計アプリ</title>
-<meta name="claude:search" content="スマホで使う家計管理アプリ。iPhoneの純正アプリのような画面で、ホームでは地紋入りの瑠璃色のカードに貯金と投資の合計を出し、次のお金の予定、目標の進み具合のリング、期限が近いやることを並べる。見込みのグラフは指でなぞると月ごとの金額に変わる。賞与の振り分けと年表、7日待ってから決める欲しいものリスト、月ごとの収支、手取りに対する予算、口座とカードの一覧を、下に浮いたタブバーで切り替える。アイコンは金の口金のがま口。Claudeに家計の相談ができるボタンもある。">
+<meta name="claude:search" content="スマホで使う家計管理アプリ。iPhoneの純正アプリのような画面で、ホームでは地紋入りの瑠璃色のカードに貯金と投資の合計を出し、次のお金の予定、目標の進み具合のリング、期限が近いやることを並べる。見込みのグラフは指でなぞると月ごとの金額に変わる。賞与の振り分けと年表、7日待ってから決める欲しいものリスト、月ごとの収支、手取りに対する予算、口座とカードの一覧を、画面の一番下のタブバーで切り替える。アイコンは金の口金のがま口。Claudeに家計の相談ができるボタンもある。">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -21,13 +21,13 @@
    PICTURE Home: the savings card; 予定: the projection chart whose header figure follows the finger
    COLOUR iOS greys (#f2f2f7 / black), lapis #2456e6 for the card and every action, green for money in, red for deficits; fund colours only in charts
    TYPE   SF Pro + Hiragino Sans (system), SF Pro Rounded for the big figures
-   LAYOUT one 640px column: large title, sections of rounded cards, floating glass tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f0f0f5,#2c2c2e);--ink:light-dark(#0b0b0d,#f5f5f7);--sub:light-dark(#6c6c72,#9b9ba1);--ter:light-dark(#b9b9bf,#58585e);--sep:light-dark(#d6d6db,#3a3a3d);--hl:light-dark(#e5e5ea,#2c2c2e);--tint:light-dark(#2456e6,#6e8eff);--tintbg:light-dark(#e8eefd,#1c2648);--pos:light-dark(#168645,#34d17a);--neg:light-dark(#d92d20,#ff6b61);--negbg:light-dark(#fde8e6,#3b1715);--warn:light-dark(#b25d00,#ffb547);--warnbg:light-dark(#fff0db,#3a2a10);--seg:light-dark(rgb(118 118 128/.12),rgb(118 118 128/.24));--segon:light-dark(#fff,#636366);--glass:light-dark(rgb(250 250 252/.8),rgb(30 30 32/.76));--gline:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.13));--tabon:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.12));--s1:light-dark(#2456e6,#5f83ff);--s2:light-dark(#f0a10a,#ffbd3d);--s3:light-dark(#17a56b,#31d18b);--s4:light-dark(#f26a2e,#ff8b5c);--s5:light-dark(#e64b8d,#ff72ad);--sky:light-dark(#9ebdff,#4466c8);--gray:light-dark(#a3a6ae,#70737b);--pale:light-dark(#dfe1e6,#3c3e45);--sys:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",system-ui,sans-serif;--rd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+   LAYOUT one 640px column: large title, sections of rounded cards, tab bar fixed to the bottom edge */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f0f0f5,#2c2c2e);--ink:light-dark(#0b0b0d,#f5f5f7);--sub:light-dark(#6c6c72,#9b9ba1);--ter:light-dark(#b9b9bf,#58585e);--sep:light-dark(#d6d6db,#3a3a3d);--hl:light-dark(#e5e5ea,#2c2c2e);--tint:light-dark(#2456e6,#6e8eff);--tintbg:light-dark(#e8eefd,#1c2648);--pos:light-dark(#168645,#34d17a);--neg:light-dark(#d92d20,#ff6b61);--negbg:light-dark(#fde8e6,#3b1715);--warn:light-dark(#b25d00,#ffb547);--warnbg:light-dark(#fff0db,#3a2a10);--seg:light-dark(rgb(118 118 128/.12),rgb(118 118 128/.24));--segon:light-dark(#fff,#636366);--glass:light-dark(rgb(250 250 252/.8),rgb(30 30 32/.76));--gline:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.13));--bar:light-dark(rgb(249 249 251/.94),rgb(22 22 24/.94));--s1:light-dark(#2456e6,#5f83ff);--s2:light-dark(#f0a10a,#ffbd3d);--s3:light-dark(#17a56b,#31d18b);--s4:light-dark(#f26a2e,#ff8b5c);--s5:light-dark(#e64b8d,#ff72ad);--sky:light-dark(#9ebdff,#4466c8);--gray:light-dark(#a3a6ae,#70737b);--pale:light-dark(#dfe1e6,#3c3e45);--sys:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",system-ui,sans-serif;--rd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.47 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:17px/1.47 var(--sys);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body.noscroll{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 a{color:var(--tint);text-decoration:none}
@@ -276,12 +276,13 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 .sw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgb(0 0 0/.2);transition:transform .2s}
 .sw:checked{background:#34c759}
 .sw:checked::after{transform:translateX(20px)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(14px,env(safe-area-inset-left,0px));pointer-events:none}
-.tbar{pointer-events:auto;max-width:500px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;border-radius:34px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 0 0 .5px var(--gline),0 8px 22px rgb(0 0 0/.11)}
-.tbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;border-radius:30px;color:var(--ink);font-size:11px;font-weight:600;white-space:nowrap}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 -.5px 0 var(--sep)}
+.tbar{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding-top:3px;color:var(--sub);font-size:11px;font-weight:600;white-space:nowrap}
 .tbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tbar a[aria-current=page]{color:var(--tint);background:var(--tabon)}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:4px 4px 4px 16px;border-radius:16px;background:light-dark(#1c1c1e,#3a3a3c);color:#fff;font-size:15px;box-shadow:0 8px 24px rgb(0 0 0/.22)}
+.tbar a[aria-current=page]{color:var(--tint)}
+.tbar a[aria-current=page] svg{stroke-width:2.1}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:4px 4px 4px 16px;border-radius:16px;background:light-dark(#1c1c1e,#3a3a3c);color:#fff;font-size:15px;box-shadow:0 8px 24px rgb(0 0 0/.22)}
 .toast span{flex:1}
 .toast button{min-height:40px;padding:0 12px;border:0;background:none;color:#8fb0ff;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .sheetbg{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.36)}
@@ -303,7 +304,7 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 .send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:700px){.fig{height:250px}.bcols{gap:14px}}
 @media(max-width:370px){.pca b{font-size:46px}.pcl{gap:6px 12px}.lt{font-size:30px}}
-@media(prefers-reduced-motion:no-preference){main>section.in{animation:vin .24s ease-out}.ck input:checked{animation:pop .24s ease-out}.toast{animation:tin .2s ease-out}.sheet{animation:sin .3s cubic-bezier(.2,.8,.2,1)}.chev{transition:transform .2s}.tbar a{transition:background-color .2s,color .2s}}
+@media(prefers-reduced-motion:no-preference){main>section.in{animation:vin .24s ease-out}.ck input:checked{animation:pop .24s ease-out}.toast{animation:tin .2s ease-out}.sheet{animation:sin .3s cubic-bezier(.2,.8,.2,1)}.chev{transition:transform .2s}.tbar a{transition:color .2s}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}}
 @keyframes pop{50%{transform:scale(1.14)}}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}

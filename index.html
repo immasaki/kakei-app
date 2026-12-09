@@ -554,9 +554,7 @@ function renderPlan(){
     s.innerHTML=g;geo={x,y,L,pw};mark();
   };
   const pick=e=>{if(!geo)return;const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(R.length-1,Math.round((e.clientX-r.left-geo.L)/(geo.pw/(R.length-1)))));if(i!==sel)setSel(i)};
-  const back=()=>{if(sel!==pk)setSel(pk)};
   s.addEventListener('pointerdown',pick);s.addEventListener('pointermove',pick);
-  s.addEventListener('pointerleave',back);s.addEventListener('pointercancel',back);s.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')back()});
   const ro=new ResizeObserver(draw);ro.observe(s);
 }
 

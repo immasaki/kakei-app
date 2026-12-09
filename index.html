@@ -613,7 +613,7 @@ function budgetHTML(){
   const parts=[['生活の土台','--sky',base],['選んだ支出','--s4',ch],['先取り','--s3',sv]];
   const cat=rows.map(r=>{
     const c=CAT[r.n]||['#8e8e93','bag'],over=r.a!=null&&r.a>r.b,df=r.a!=null?r.a-r.b:0;
-    const sub=r.a!=null?`<small>予算 ${yen(r.b)}（${df>0?'+':df<0?'−':'±'}${Math.abs(df).toLocaleString('ja-JP')}円）</small>`:r.o!=null&&r.o!==r.b?`<small class="chg">前の期間より${r.b<r.o?'−':'+'}${Math.abs(r.b-r.o).toLocaleString('ja-JP')}円</small>`:chosen.has(r.n)?'<small>選んだ支出</small>':'';
+    const sub=r.a!=null&&Bu.actualsAsOf&&df<=0?`<small>予算 ${yen(r.b)}・残り ${yen(-df)}</small>`:r.a!=null?`<small>予算 ${yen(r.b)}（${df>0?'+':df<0?'−':'±'}${Math.abs(df).toLocaleString('ja-JP')}円）</small>`:r.o!=null&&r.o!==r.b?`<small class="chg">前の期間より${r.b<r.o?'−':'+'}${Math.abs(r.b-r.o).toLocaleString('ja-JP')}円</small>`:chosen.has(r.n)?'<small>選んだ支出</small>':'';
     return `<li><span class="ci" style="background:${c[0]}">${G(GL[c[1]])}</span><span class="tx"><b>${esc(r.n)}</b>${sub}${r.a!=null?`<span class="cbar${over?' over':''}"><i style="width:${Math.min(100,r.a/r.b*100).toFixed(1)}%"></i></span>`:''}</span><span class="ca${over?' neg':''}">${yen(r.a!=null?r.a:r.b)}</span></li>`;
   }).join('');
   return `<div class="sh"><h2>毎月の予算</h2></div>${seg}
@@ -626,7 +626,7 @@ function budgetHTML(){
     </div>
     ${th?`<p class="foot">手取り 約${m2(th)}円（${esc(ps[pi][2])}）の行き先。先取りはNISA＋貯金。</p>`:''}
     <ul class="card list cat">${cat}<li class="tot"><span></span><span class="tx"><b>生活費の合計</b>${act?`<small>予算 ${yen(base+ch)}</small>`:''}</span><span class="ca">${yen(act?as:base+ch)}</span></li></ul>
-    <p class="foot">${act?ml(am)+'の実績。予算を超えた項目は赤で出します。':esc(Bu.pendingNote||'実績はまだありません。')}</p>`;
+    <p class="foot">${act?ml(am)+'の実績'+(Bu.actualsAsOf?'（'+md(pd(Bu.actualsAsOf))+'まで）':'')+'。予算を超えた項目は赤で出します。'+(Bu.actualsNote?esc(Bu.actualsNote):''):esc(Bu.pendingNote||'実績はまだありません。')}</p>`;
 }
 
 function renderKakeibo(){
@@ -730,7 +730,7 @@ function context(){
   const p=period();
   const data={今日:ymd(T),残高:D.balances,目標:D.goals,ルール:D.rules,
     今の予算:{期間:p.label,手取り:(D.budget.takeHome||[])[p.i-1],項目:D.budget.rows.map(r=>({項目:r[0],月の予算:r[p.i]})),先取り:D.budget.saving,選んだ支出:D.budget.chosen},
-    月の実績:D.budget.actuals,これからのお金の予定:upcoming(8).map(e=>({日付:ymd(e.d),内容:e.t,詳細:e.x,金額:e.a})),
+    月の実績:D.budget.actuals,実績の時点:D.budget.actualsAsOf,実績のメモ:D.budget.actualsNote,これからのお金の予定:upcoming(8).map(e=>({日付:ymd(e.d),内容:e.t,詳細:e.x,金額:e.a})),
     賞与と年表:D.timeline,これまでの月ごとの収支:D.months,
     欲しいもの:wishes.filter(w=>!w.decision).map(w=>({品名:w.name,金額:w.price,登録日:String(w.added).slice(0,10)})),
     まだのやること:D.checklist.filter(c=>!checks[c.id]).map(c=>({内容:c.title,期限:c.due}))};

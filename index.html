@@ -395,10 +395,11 @@ const GL={
   invest:'<path d="M4 18.4 9.4 13l3.4 3 6.8-7.6"/><path d="M15 8.4h4.6V13"/>',
   app:'<rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/>',
   bulb:'<path d="M9.2 18h5.6M10.2 21h3.6M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
-  arrow:'<path d="M4 12h15M14 7l5 5-5 5"/>'
+  arrow:'<path d="M4 12h15M14 7l5 5-5 5"/>',
+  sub:'<path d="M16.6 3.6 19.4 6.4 16.6 9.2"/><path d="M4.6 11.4v-.8a4.2 4.2 0 0 1 4.2-4.2h10.6"/><path d="M7.4 20.4 4.6 17.6 7.4 14.8"/><path d="M19.4 12.6v.8a4.2 4.2 0 0 1-4.2 4.2H4.6"/>'
 };
 const CAT={'住宅':['#5e5ce6','house'],'水道・光熱費':['#f5a300','bolt'],'通信費':['#0a84ff','wifi'],'食費':['#ff7a1a','fork'],'日用品':['#30b158','bag'],'交通費':['#30b0c7','train'],'健康・医療':['#ff3b30','heart'],'衣服・美容':['#bf5af2','hanger'],'交際費':['#ff375f','glass'],'趣味・娯楽':['#a2845e','palette']};
-const KC={bank:'#2456e6',card:'#ff9f0a',invest:'#30b158',app:'#8e8e93'};
+const KC={bank:'#2456e6',card:'#ff9f0a',invest:'#30b158',sub:'#ff2d55',app:'#8e8e93'};
 const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg>';
 
 const rose=(c,rad,d,p,q,n)=>{const r=q/p,k=(1-r)/r,s=rad/((1-r)+d);let o='';for(let i=0;i<=n;i++){const t=2*Math.PI*q*i/n;o+=(i?'L':'M')+(c+s*((1-r)*Math.cos(t)+d*Math.cos(k*t))).toFixed(1)+' '+(c+s*((1-r)*Math.sin(t)-d*Math.sin(k*t))).toFixed(1)}return o+'Z'};

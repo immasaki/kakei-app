@@ -242,6 +242,13 @@ th{font-size:13px;font-weight:500;color:var(--sub)}
 .cbar{position:relative;display:block;height:4px;margin-top:7px;border-radius:2px;background:var(--card2)}
 .cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--tint)}
 .cbar.over i{background:var(--neg)}
+.cat>li.fx{display:block;padding:0;min-height:0}
+.fx summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto 8px;column-gap:12px;align-items:center;padding:10px 16px;min-height:52px;list-style:none;cursor:pointer}
+.fx summary::-webkit-details-marker{display:none}
+.fx summary:active{background:var(--hl)}
+.fx details[open]>summary .chev{transform:rotate(90deg)}
+.fx .cat{margin:0}
+.fx .cat>li:first-child::before{content:'';position:absolute;top:0;right:0;left:var(--in);border-top:.5px solid var(--sep)}
 .cat>li.tot{min-height:48px}
 .cat>li.tot .tx b{font-weight:700}
 .cat>li.tot .ca{font-size:18px}
@@ -606,11 +613,19 @@ function budgetHTML(){
   let as=0;rows.forEach(r=>{if(r.a!=null)as+=r.a});
   const seg=ps.length>1?`<div class="seg" role="group" aria-label="予算の期間">${ps.map((p,i)=>`<button type="button" data-bp="${i}" aria-pressed="${i===pi}">${esc(p[2].replace(/^\d+年/,'').replace(/〜\d+年/,'〜'))}</button>`).join('')}</div>`:'';
   const parts=[['生活の土台','--sky',base],['選んだ支出','--s4',ch],['先取り','--s3',sv]];
-  const cat=rows.map(r=>{
-    const c=CAT[r.n]||['#8e8e93','bag'],over=r.a!=null&&r.a>r.b,df=r.a!=null?r.a-r.b:0;
-    const sub=r.a!=null&&Bu.actualsAsOf&&df<=0?`<small>予算 ${yen(r.b)}・残り ${yen(-df)}</small>`:r.a!=null?`<small>予算 ${yen(r.b)}（${df>0?'+':df<0?'−':'±'}${Math.abs(df).toLocaleString('ja-JP')}円）</small>`:r.o!=null&&r.o!==r.b?`<small class="chg">前の期間より${r.b<r.o?'−':'+'}${Math.abs(r.b-r.o).toLocaleString('ja-JP')}円</small>`:chosen.has(r.n)?'<small>選んだ支出</small>':'';
+  const bsub=(a,b)=>{const df=a-b;return Bu.actualsAsOf&&df<=0?`予算 ${yen(b)}・残り ${yen(-df)}`:`予算 ${yen(b)}（${df>0?'+':df<0?'−':'±'}${Math.abs(df).toLocaleString('ja-JP')}円）`};
+  const rowHTML=r=>{
+    const c=CAT[r.n]||['#8e8e93','bag'],over=r.a!=null&&r.a>r.b;
+    const sub=r.a!=null?`<small>${bsub(r.a,r.b)}</small>`:r.o!=null&&r.o!==r.b?`<small class="chg">前の期間より${r.b<r.o?'−':'+'}${Math.abs(r.b-r.o).toLocaleString('ja-JP')}円</small>`:chosen.has(r.n)?'<small>選んだ支出</small>':'';
     return `<li><span class="ci" style="background:${c[0]}">${G(GL[c[1]])}</span><span class="tx"><b>${esc(r.n)}</b>${sub}${r.a!=null?`<span class="cbar${over?' over':''}"><i style="width:${Math.min(100,r.a/r.b*100).toFixed(1)}%"></i></span>`:''}</span><span class="ca${over?' neg':''}">${yen(r.a!=null?r.a:r.b)}</span></li>`;
-  }).join('');
+  };
+  // 変動費（変わりやすい順）を上に。固定費はたたんで一番下に置く
+  const fixed=new Set(Bu.fixed||[]),fr=rows.filter(r=>fixed.has(r.n));
+  let cat=rows.filter(r=>!fixed.has(r.n)).map(rowHTML).join('');
+  if(fr.length){
+    const fb=fr.reduce((a,r)=>a+r.b,0),fa=fr.reduce((a,r)=>a+(r.a||0),0),hasA=fr.some(r=>r.a!=null),fover=fr.some(r=>r.a!=null&&r.a>r.b);
+    cat+=`<li class="fx"><details><summary><span class="ci" style="background:#8e8e93">${G(GL.sub)}</span><span class="tx"><b>固定費</b><small>${hasA&&fa>fb?bsub(fa,fb):fr.map(r=>esc(r.n.replace('水道・',''))).join('・')}</small></span><span class="ca${fover?' neg':''}">${yen(hasA?fa:fb)}</span>${CHEV}</summary><ul class="list cat">${fr.map(rowHTML).join('')}</ul></details></li>`;
+  }
   return `<div class="sh"><h2>毎月の予算</h2></div>${seg}
     <div class="card cpad">
       <p class="hl">選んだ支出は、月に</p>

@@ -627,6 +627,9 @@ function budgetHTML(){
     cat+=`<li class="fx"><details><summary><span class="ci" style="background:#8e8e93">${G(GL.sub)}</span><span class="tx"><b>固定費</b><small>${hasA&&fa>fb?bsub(fa,fb):fr.map(r=>esc(r.n.replace('水道・',''))).join('・')}</small></span><span class="ca${fover?' neg':''}">${yen(hasA?fa:fb)}</span>${CHEV}</summary><ul class="list cat">${fr.map(rowHTML).join('')}</ul></details></li>`;
   }
   return `<div class="sh"><h2>毎月の予算</h2></div>${seg}
+    <ul class="card list cat">${cat}<li class="tot"><span></span><span class="tx"><b>生活費の合計</b>${act?`<small>予算 ${yen(base+ch)}</small>`:''}</span><span class="ca">${yen(act?as:base+ch)}</span></li></ul>
+    <p class="foot">${act?ml(am)+'の実績'+(Bu.actualsAsOf?'（'+md(pd(Bu.actualsAsOf))+'まで）':'')+'。予算を超えた項目は赤で出します。'+(Bu.actualsNote?esc(Bu.actualsNote):''):esc(Bu.pendingNote||'実績はまだありません。')}</p>
+    <div class="sh sm"><h2>手取りの行き先</h2></div>
     <div class="card cpad">
       <p class="hl">選んだ支出は、月に</p>
       <p class="hv"><b>${n1(ch)}</b><small>万円まで</small></p>
@@ -634,9 +637,7 @@ function budgetHTML(){
       ${th?`<div class="tb" role="img" aria-label="手取りの行き先">${parts.map(p=>`<i style="flex:${p[2]} 1 0;background:var(${p[1]})"></i>`).join('')}${rest>0?`<i style="flex:${rest} 1 0;background:transparent"></i>`:''}</div>
       <ul class="leg">${parts.map(p=>`<li><i style="background:var(${p[1]})"></i><span>${p[0]}</span><b>${amt(p[2])}</b></li>`).join('')}<li><i style="background:var(--pale)"></i><span>${rest<0?'足りない':'残り'}</span><b class="${rest<0?'neg':''}">${amt(Math.abs(rest))}</b></li></ul>`:''}
     </div>
-    ${th?`<p class="foot">手取り 約${m2(th)}円（${esc(ps[pi][2])}）の行き先。先取りはNISA＋貯金。</p>`:''}
-    <ul class="card list cat">${cat}<li class="tot"><span></span><span class="tx"><b>生活費の合計</b>${act?`<small>予算 ${yen(base+ch)}</small>`:''}</span><span class="ca">${yen(act?as:base+ch)}</span></li></ul>
-    <p class="foot">${act?ml(am)+'の実績'+(Bu.actualsAsOf?'（'+md(pd(Bu.actualsAsOf))+'まで）':'')+'。予算を超えた項目は赤で出します。'+(Bu.actualsNote?esc(Bu.actualsNote):''):esc(Bu.pendingNote||'実績はまだありません。')}</p>`;
+    ${th?`<p class="foot">手取り 約${m2(th)}円（${esc(ps[pi][2])}）の行き先。先取りはNISA＋貯金。</p>`:''}`;
 }
 
 function renderKakeibo(){
@@ -644,6 +645,8 @@ function renderKakeibo(){
   const mx=Math.max(...M.flatMap(m=>[m.income,m.expense]));
   $('#v-kakeibo').innerHTML=`<div class="wrap">
     <h1 class="lt">家計簿</h1>
+    ${budgetHTML()}
+    <div class="sh sm"><h2>月ごとの収支</h2></div>
     <div class="card">
       <div class="cpad">
         <p class="hl">${M.length}か月の収支</p>
@@ -655,7 +658,6 @@ function renderKakeibo(){
       <ul class="list ml">${M.map(m=>{const b=m.income-m.expense;return `<li><details><summary><span class="mm">${+m.m.slice(5)}月</span><span class="mbar"><i style="width:${(m.income/mx*100).toFixed(1)}%;background:var(--s1)"></i><i style="width:${(m.expense/mx*100).toFixed(1)}%;background:var(--s4)"></i></span><span class="mb ${b<0?'neg':'pos'}">${b<0?'−':'+'}${m2(Math.abs(b))}</span>${CHEV}</summary><p class="mn">収入 ${man(m.income)}、支出 ${man(m.expense)}。${esc(m.note)}${m.fix?'（'+esc(m.fix)+'）':''}</p></details></li>`}).join('')}</ul>
     </div>
     <div class="card ins"><span class="ci" style="background:#f5a300">${G(GL.bulb)}</span><p>${esc(D.summary)}</p></div>
-    ${budgetHTML()}
   </div>`;
 }
 
